@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { ArrowLeft, Smartphone, Globe, ArrowRight } from "lucide-react";
 import { projects } from "../data/portfolio";
 import { Icon } from "../components/Icon";
@@ -6,6 +7,11 @@ import { Icon } from "../components/Icon";
 export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+
   const project = projects.find((p) => p.id === id);
 
   if (!project) {
